@@ -5,7 +5,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import React, { useState } from "react";
+import  { useState } from "react";
 import { usePendulum } from "../context/PendulumProvider";
 
 const Sidebar = () => {
@@ -171,7 +171,9 @@ const Sidebar = () => {
 
               <Minus
                 onClick={() =>
-                  setPendulums(pendulums.filter((item) => item.id !== e.id))
+                {
+                  setPendulums(pendulums.filter((item) => item.id !== e.id));
+                }
                 }
               />
             </div>

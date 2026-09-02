@@ -74,7 +74,7 @@ const ControlButton = () => {
     if (isRunningRef.current) {
       startTimeRef.current = Date.now();
     }
-  }, [resetTrigger]);
+  }, [resetTrigger,pendulums]);
 
   return (
     <div className="absolute bottom-10 z-10 left-0 w-full">

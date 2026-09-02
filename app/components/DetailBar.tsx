@@ -19,6 +19,7 @@ const DetailBar = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       const live = livePhysicsRef.current;
+      console.log(live);
       if (live.length > 0) {
         setDisplayData(live);
       }
@@ -55,6 +56,7 @@ const DetailBar = () => {
           <div className="flex-1 overflow-y-auto space-y-3 pr-1">
             {displayData.map((d) => {
               const pendulum = pendulums.find((p) => p.id === d.id)!;
+              if(!pendulum) return;
               const angleDeg = (d.angle * 180) / Math.PI;
               const hue = (Number(d.id) * 60) % 360;
               const color = `hsl(${hue}, 80%, 60%)`;
@@ -137,7 +139,7 @@ const DetailBar = () => {
         )}
 
         <div className="mt-auto pt-3 border-t border-gray-800 text-xs text-slate-500">
-          {displayData.length} pendulum{displayData.length !== 1 ? "s" : ""}{" "}
+          {/* {displayData.length} pendulum{displayData.length !== 1 ? "s" : ""}{" "} */}
           active
         </div>
       </div>
